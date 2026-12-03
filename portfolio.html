@@ -51,13 +51,23 @@ a:visited{color:inherit}a.primary:visited{color:white}header nav{margin-left:aut
 #project-list .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #53260914}
 #project-list .card:hover img{transform:scale(1.035)}
 }
+</style><style>
+#study{max-width:800px;margin:auto;overflow-wrap:anywhere}
+#study h1{font:normal clamp(2.4rem,6vw,4.4rem)/1.06 Georgia;letter-spacing:-.04em;margin:28px 0}
+#study img,#study iframe{width:100%;border:0;border-radius:12px;margin:18px 0}
+#study iframe{aspect-ratio:16/9}
+#study .copy{white-space:pre-wrap;line-height:1.8}
+#project-list .study-link{margin-top:auto;font-weight:700;color:#843e25}
+.study-link:after{content:"";position:absolute;inset:0}
+#project-list .edit-project{position:relative;z-index:1}
+#project-list .edit-project:after{display:none}
 </style></head>
 <body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><nav aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
 <main class="wrap">
 <section id="owner" class="section owner-panel" hidden><p class="eyebrow">Owner access</p><h2>Sign in</h2><form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button><p id="login-status" role="status"></p></form></section>
 <section class="hero" id="home"><div><p class="eyebrow" id="tagline">Data analyst · Dhaka, Bangladesh</p><p class="hero-name" id="name">Ishtiaque Ahmed</p><h1 id="headline">Investigating patterns in data.</h1><p class="lead" id="intro">I use SQL and Python for healthcare reconciliation, data pipelines and business research.</p><a class="button primary" href="#/projects">View research & projects</a></div>
 <div class="hero-video" id="intro-video" aria-label="Introduction video"></div></section>
-<section class="section" id="projects"><div class="section-head"><h2>Selected projects</h2></div><div id="project-list" class="grid"></div></section>
+<article id="study" class="section" hidden></article><section class="section" id="projects"><div class="section-head"><h2>Selected projects</h2><button id="add-project" hidden>Add project</button></div><div id="project-list" class="grid"></div></section>
 <section class="section" id="writing"><div class="section-head"><h2 id="writing-title">Blogs</h2><div class="actions" id="filters"><button data-filter="All">All</button><button data-filter="Blog">Blog</button><button data-filter="Journal">Journal</button><button data-filter="Passion">Passions</button></div></div><div id="writing-list" class="grid"></div></section>
 <section class="section" id="credentials"><div class="section-head"><h2>Skills &amp; credentials</h2></div><div class="chips" id="stack"></div><div class="grid" id="credential-list" style="margin-top:16px"></div></section>
 <section class="section" id="documents" hidden><h2 id="doc-title"></h2><div class="grid" id="doc-list" style="margin-top:20px"></div></section>
@@ -71,7 +81,7 @@ a:visited{color:inherit}a.primary:visited{color:white}header nav{margin-left:aut
 </div></section></main><footer><div class="wrap footer-layout"><div><strong id="footer-name">Ishtiaque Ahmed</strong><p id="footer-role">Data analyst · Dhaka, Bangladesh</p></div><nav id="socials" aria-label="External profiles"></nav></div></footer>
 <dialog id="detail"><div class="dialog-inner detail"><div class="dialog-top"><h2 id="detail-title"></h2><form method="dialog"><button>Close</button></form></div><img id="detail-image" alt="" hidden><p id="detail-body"></p><div id="video"></div><a id="detail-link" class="button" target="_blank" rel="noopener" hidden>Open source or demo</a></div></dialog>
 <section id="studio" class="wrap section" hidden><div class="dialog-inner"><div class="dialog-top"><h2>Owner dashboard</h2><a href="#/home">View portfolio</a></div><p class="note">Save changes to publish them or keep an entry as a private draft.</p><div class="actions"><button id="edit-releases">Deployments</button><button id="edit-content">Content</button><button id="edit-profile">Profile &amp; links</button></div>
-<form id="entry-form" class="editor" style="margin-top:12px"><label class="wide">Entry<select id="entry-list"></select></label><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post<textarea name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
+<form id="entry-form" class="editor" style="margin-top:12px"><label class="wide">Entry<select id="entry-list"></select></label><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Start a heading with ## followed by a space<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
 <form id="profile-form" class="editor" style="margin-top:12px" hidden><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><div class="drop wide" id="profile-drop">Drop a profile photo here or choose a file<input type="file" accept="image/*" aria-label="Profile photo"><img alt="Profile photo preview" hidden></div><div class="wide"><button class="primary">Save profile</button></div></form><p id="status" role="status" aria-live="polite"></p></div><section id="release-panel" hidden><h3>Deployments</h3><p>Build from the portfolio-production branch. Published content updates are available immediately.</p><button data-release="preview">Build preview</button> <button data-release="production">Deploy to production</button> <button id="refresh-history">Refresh history</button><p id="release-status" role="status"></p><ol id="release-history"></ol></section></section>
 <script type="module">
 import {signIn,signOut,loadContent,saveContent,uploadImage} from './assets/js/portfolio-backend.js';
@@ -105,7 +115,7 @@ function render(){
  const published=state.entries.filter(e=>e.visibility==='public');
  const page=location.hash.slice(2)||'home';
  const pages=['home','projects','blogs','cv','resume','tools','contact','owner'];
- const current=pages.includes(page)?page:'home';
+ const current=page.startsWith('projects/')?'study':pages.includes(page)?page:'home';
  const isHome=current==='home';
  by('home').hidden=!isHome;
  by('owner').hidden=current!=='owner'||ownerSignedIn;
@@ -123,6 +133,10 @@ function render(){
  document.querySelector('meta[name=description]').content=p.intro;
  const schema=document.querySelector('script[type="application/ld+json"]');const data=JSON.parse(schema.textContent);Object.assign(data.mainEntity,{name:p.name,description:p.intro,jobTitle:p.tagline});delete data.mainEntity.address;schema.textContent=JSON.stringify(data);
  document.title=p.name+' | '+p.tagline;
+ by('add-project').hidden=!ownerSignedIn;
+ by('study').replaceChildren();
+ by('study').hidden=current!=='study';
+ if(current==='study')renderStudy(published.find(e=>e.type==='Project'&&'projects/'+encodeURIComponent(e.id)===page));
  by('contact-form').hidden=!contactEmail();
  renderIntroVideo(p,isHome);
  by('writing-title').textContent='Blogs & notes';
@@ -220,6 +234,58 @@ function projectTechnologies(entry){
  const defaults={rcm:'SQL, Retool',cts:'Python, Playwright',b2b:'PostgreSQL'};
  return entry.technologies ?? defaults[entry.id] ?? '';
 }
+function editProject(id=''){
+ if(!ownerSignedIn)return;
+ by('open-studio').click();
+ choices(id);
+ ef.elements.type.value='Project';
+ ef.elements.title.focus();
+}
+by('add-project').onclick=()=>editProject();
+function editButton(entry){
+ const edit=node('button','Edit project');
+ edit.className='edit-project';
+ edit.onclick=()=>editProject(entry.id);
+ return edit;
+}
+function renderStudy(entry){
+ const page=by('study');
+ const back=node('a','← All projects');
+ back.href='#/projects';
+ page.append(back);
+ if(!entry){page.append(node('h1','Project unavailable'));return}
+ document.title=entry.title+' | '+state.profile.name;
+ document.querySelector('meta[name=description]').content=entry.summary||entry.title;
+ page.append(node('h1',entry.title),node('p',projectTechnologies(entry)),node('p',entry.summary||''));
+ if(entry.image){
+  const image=node('img','');
+  image.src=entry.image;
+  image.alt=entry.title;
+  page.append(image);
+ }
+ for(const part of (entry.body||'').split(/\n(?=## )/)){
+  const lines=part.split('\n');
+  if(part.startsWith('## '))page.append(node('h2',lines.shift().slice(3)));
+  const copy=node('p',lines.join('\n'));
+  copy.className='copy';
+  page.append(copy);
+ }
+ const video=videoId(entry.youtube);
+ if(video){
+  const frame=node('iframe','');
+  frame.src='https://www.youtube-nocookie.com/embed/'+video;
+  frame.title=entry.title+' walkthrough';
+  frame.allowFullscreen=true;
+  page.append(frame);
+ }
+ if(web(entry.url)){
+  const link=node('a','Open project');
+  link.href=web(entry.url);
+  link.className='button';
+  page.append(link);
+ }
+ if(ownerSignedIn)page.append(editButton(entry));
+}
 function list(id,entries,empty){
  const container=by(id);container.replaceChildren();
  if(!entries.length)container.append(node('p',empty));
@@ -227,7 +293,7 @@ function list(id,entries,empty){
   const card=node('article','');card.className='card';
   const figure=node('figure','');
   if(e.image){const img=node('img','');img.src=e.image;img.alt='';figure.append(img)}else figure.append(node('strong',e.type==='Project'?(e.id==='rcm'?'SQL / Retool':e.id==='cts'?'Python / Playwright':e.id==='b2b'?'Python / PostgreSQL':'Project'):e.type));
-  const body=node('div','');body.className='card-body';const button=node('button','View '+(e.type==='Project'?'case study':'entry'));button.onclick=()=>show(e);
+  const body=node('div','');body.className='card-body';const button=node(id==='project-list'?'a':'button','View entry');if(id!=='project-list')button.onclick=()=>show(e);
   if(id==='project-list'){
    const tags=node('div','');
    tags.className='chips';
@@ -235,10 +301,12 @@ function list(id,entries,empty){
     tags.append(node('span',label));
    }
    if(tags.childElementCount)body.append(tags);
+   button.href='#/projects/'+encodeURIComponent(e.id);
+   button.className='study-link';
    button.textContent='View case study →';
    button.setAttribute('aria-label','View case study: '+e.title);
   }
-  body.append(node('h3',e.title),node('p',e.summary||''),...(id==='tool-list'&&!ownerSignedIn?[]:[button]));card.append(figure,body);container.append(card);
+  body.append(node('h3',e.title),node('p',e.summary||''),...(id==='tool-list'&&!ownerSignedIn?[]:[button]));if(id==='project-list'&&ownerSignedIn)body.append(editButton(e));card.append(figure,body);container.append(card);
  }
 }
 function videoId(value){try{const u=new URL(value);const host=u.hostname.toLowerCase();const id=host==='youtu.be'?u.pathname.split('/')[1]:['youtube.com','www.youtube.com','m.youtube.com'].includes(host)?u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1]:'';return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}}
