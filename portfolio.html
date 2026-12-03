@@ -125,8 +125,23 @@ button,input,select,textarea{font-family:inherit}
 #history-fields label{display:block;margin-bottom:14px}
 header .wrap{flex-wrap:wrap}
 @media(max-width:560px){.history-row{grid-template-columns:38px minmax(0,1fr);gap:12px}.org-icon{width:38px;height:38px}}
+</style><style>
+header .wrap{width:min(1280px,94%);gap:16px}
+#menu-toggle{display:none;width:44px;height:44px;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+#menu-toggle span{width:21px;height:2px;background:currentColor;border-radius:2px}
+#menu-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+#menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+#menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+header .compact #menu-toggle{display:flex}
+header .compact .brand{max-width:calc(100% - 60px);overflow-wrap:anywhere}
+header .compact #main-menu{display:none}
+header .compact #menu-toggle[aria-expanded=true]+#main-menu{display:flex;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+header .compact #main-menu a{padding:11px 14px;border-radius:7px}
+header .compact #main-menu a:hover,header .compact #main-menu a[aria-current=page]{background:#efe4d6;color:#713620}
+header .measuring{flex-wrap:nowrap;overflow:hidden}
+header .measuring .brand,header .measuring #main-menu,header .measuring #owner-actions{flex:none;width:max-content;white-space:nowrap;flex-wrap:nowrap}
 </style></head>
-<body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><nav aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/qualifications">Qualifications</a><a href="#/awards">Certifications &amp; Awards</a><a href="#/skills">Skills</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
+<body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><button id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-menu"><span></span><span></span><span></span></button><nav id="main-menu" aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/qualifications">Qualifications</a><a href="#/awards">Certifications &amp; Awards</a><a href="#/skills">Skills</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
 <main class="wrap">
 <section id="owner" class="section owner-panel" hidden><p class="eyebrow">Owner access</p><h2>Sign in</h2><form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button><p id="login-status" role="status"></p></form></section>
 <section class="hero" id="home"><div><p class="eyebrow" id="tagline">Data analyst · Dhaka, Bangladesh</p><p class="hero-name" id="name">Ishtiaque Ahmed</p><h1 id="headline">Investigating patterns in data.</h1><p class="lead" id="intro">I use SQL and Python for healthcare reconciliation, data pipelines and business research.</p><a class="button primary" href="#/projects">View research & projects</a></div>
@@ -855,7 +870,44 @@ function navigate(){
  if(location.hash==='#/contact')window.scrollTo(0,0);
  else window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',navigate);
+const headerBar=document.querySelector('header .wrap');
+const menuToggle=by('menu-toggle');
+const mainMenu=by('main-menu');
+function setMenu(open){
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+}
+function fitMenu(){
+ const focused=document.activeElement;
+ headerBar.classList.remove('compact');
+ headerBar.classList.add('measuring');
+ const compact=headerBar.scrollWidth>headerBar.clientWidth||window.innerWidth<=760;
+ headerBar.classList.remove('measuring');
+ headerBar.classList.toggle('compact',compact);
+ if(!compact){
+  setMenu(false);
+  if(focused===menuToggle)mainMenu.querySelector('a').focus();
+ }else if(mainMenu.contains(focused)&&menuToggle.getAttribute('aria-expanded')==='false'){
+  menuToggle.focus();
+ }
+}
+menuToggle.onclick=()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true');
+headerBar.addEventListener('click',event=>{
+ if(event.target.closest('a,#owner-actions button'))setMenu(false);
+});
+document.addEventListener('click',event=>{if(!headerBar.contains(event.target))setMenu(false)});
+document.addEventListener('focusin',event=>{if(!headerBar.contains(event.target))setMenu(false)});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+  setMenu(false);
+  menuToggle.focus();
+ }
+});
+new ResizeObserver(fitMenu).observe(headerBar);
+new MutationObserver(fitMenu).observe(mainMenu,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+document.fonts.ready.then(fitMenu);
+fitMenu();
+window.addEventListener('hashchange',()=>{setMenu(false);navigate()});
 uploader('entry-drop',data=>entryImage=data);uploader('profile-drop',data=>profileImage=data);
 import('https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/+esm').then(({default:parser})=>{
  markdown=parser({html:false,breaks:true});
