@@ -107,15 +107,33 @@ button,input,select,textarea{font-family:inherit}
 .file-view img,.file-view iframe{display:block;width:100%;margin:18px 0;border:0}
 .file-view iframe{height:72vh}
 #file-editor,#branding{padding:20px;border:1px solid var(--line);border-radius:12px}
+</style><style>
+.history{max-width:820px;margin:auto}
+.history>h1{font:700 clamp(30px,5vw,42px)/1.2 var(--sans);letter-spacing:-.035em;margin-bottom:24px}
+.history-group{background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,30px);margin:20px 0}
+.history-group h2{font-size:23px}
+.history-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding:23px 0;overflow-wrap:anywhere}
+.history-row+.history-row{border-top:1px solid var(--line)}
+.history-row:last-child{padding-bottom:0}
+.history-row h3{font-size:19px;line-height:1.35}
+.history-row p{margin:5px 0 12px}
+.history-row small{display:block;color:#65584e;margin:4px 0 12px}
+.org-icon{display:grid;place-items:center;width:54px;height:54px;object-fit:contain;background:#f4ebde;border-radius:8px;font-weight:650;color:#783e29}
+.history-row .proof{display:block;max-width:100%;width:350px;max-height:260px;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:8px}
+.history-row button,.history-row .button{margin:10px 8px 0 0}
+#history-fields{border:1px solid var(--line);padding:18px;border-radius:10px}
+#history-fields label{display:block;margin-bottom:14px}
+header .wrap{flex-wrap:wrap}
+@media(max-width:560px){.history-row{grid-template-columns:38px minmax(0,1fr);gap:12px}.org-icon{width:38px;height:38px}}
 </style></head>
-<body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><nav aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/skills">Skills</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
+<body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><nav aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/qualifications">Qualifications</a><a href="#/awards">Certifications &amp; Awards</a><a href="#/skills">Skills</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
 <main class="wrap">
 <section id="owner" class="section owner-panel" hidden><p class="eyebrow">Owner access</p><h2>Sign in</h2><form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button><p id="login-status" role="status"></p></form></section>
 <section class="hero" id="home"><div><p class="eyebrow" id="tagline">Data analyst · Dhaka, Bangladesh</p><p class="hero-name" id="name">Ishtiaque Ahmed</p><h1 id="headline">Investigating patterns in data.</h1><p class="lead" id="intro">I use SQL and Python for healthcare reconciliation, data pipelines and business research.</p><a class="button primary" href="#/projects">View research & projects</a></div>
 <div class="hero-video" id="intro-video" aria-label="Introduction video"></div></section>
 <article id="study" class="section" hidden></article><section class="section" id="projects"><div class="section-head"><h2>Selected projects</h2><button id="add-project" hidden>Add project</button></div><div id="project-list" class="grid"></div></section>
 <section class="section" id="writing"><div class="section-head"><h2 id="writing-title">Blogs</h2><div class="actions" id="filters"><button data-filter="All">All</button><button data-filter="Blog">Blog</button><button data-filter="Journal">Journal</button><button data-filter="Passion">Passions</button></div></div><div id="writing-list" class="grid"></div></section>
-<section class="section" id="credentials"><div class="section-head"><h2>Skills &amp; credentials</h2></div><div id="skills-copy"></div><div class="chips" id="stack"></div><div class="grid" id="credential-list" style="margin-top:16px"></div></section>
+<section class="section" id="credentials"><div class="section-head"><h2>Skills &amp; credentials</h2></div><div id="skills-copy"></div><div class="chips" id="stack"></div><p><a href="#/awards">Certifications &amp; Awards</a> · <a href="#/qualifications">Qualifications</a></p></section><section class="section history" id="history" hidden></section>
 <section class="section" id="documents" hidden><h2 id="doc-title"></h2><div class="grid" id="doc-list" style="margin-top:20px"></div></section>
 <section class="section" id="tools" hidden><h2>Workflow tools</h2><div class="grid" id="tool-list" style="margin-top:20px"></div></section>
 <section class="section" id="contact" hidden>
@@ -131,7 +149,7 @@ button,input,select,textarea{font-family:inherit}
 <div class="drop" id="document-drop">Drop a PDF, Word document or image here · Up to 5 MB<input type="file" id="document-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.avif"></div>
 <label>Display<select name="displayMode"><option value="inline">Preview and download</option><option value="download">Download only</option></select></label>
 <label>Download button text<input name="downloadLabel" placeholder="Download"></label>
-<button type="button" id="remove-file">Remove attachment</button><div id="file-preview"></div></fieldset><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Use blank lines between paragraphs, ## for headings, - for bullets, > for quotes and triple backticks around code<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
+<button type="button" id="remove-file">Remove attachment</button><div id="file-preview"></div></fieldset><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><fieldset class="wide" id="history-fields" hidden><legend>Organization and dates</legend><label>Organization or issuing institution<input name="organization"></label><label>Start or issue date (YYYY or YYYY-MM)<input name="started" pattern="[0-9]{4}(-(0[1-9]|1[012]))?" placeholder="2026-10"></label><label>End or expiry date (optional)<input name="ended" pattern="[0-9]{4}(-(0[1-9]|1[012]))?" placeholder="2027-05"></label><label>Current role or activity<select name="ongoing"><option value="">No</option><option value="yes">Present</option></select></label><label>Credential ID or distinction (optional)<input name="distinction"></label><div class="drop" id="org-drop">Drop the organization logo here<input type="file" accept="image/*" aria-label="Organization logo"><img hidden alt="Organization logo preview"></div><button type="button" id="clear-logo">Remove logo</button><p>Use the image upload below for your certificate, award or supporting photograph. Add a verification link in the URL field.</p></fieldset><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Use blank lines between paragraphs, ## for headings, - for bullets, > for quotes and triple backticks around code<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
 <form id="profile-form" class="editor" style="margin-top:12px" hidden><label class="wide">Contact heading<input name="contactHeading"></label><label class="wide">Technical skills description<textarea name="skillsBody"></textarea></label><label class="wide">SQL worksheet description<textarea name="worksheetBody"></textarea></label><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><label id="cv-default">When no CV is published<select name="cvDefault"><option value="show">Show original CV</option><option value="hide">Hide original CV</option></select></label><label id="resume-default">When no résumé is published<select name="resumeDefault"><option value="show">Show original document</option><option value="hide">Hide original document</option></select></label><fieldset class="wide" id="branding"><legend>Header thumbnail</legend>
 <div class="drop" id="thumb-drop">Drop a photo or logo here<input type="file" accept="image/*"><img hidden alt="Header image"></div>
 <label>Shape<select name="thumbShape"><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square</option></select></label>
@@ -173,7 +191,7 @@ function render(){
  document.querySelector('#contact h2').textContent=p.contactHeading||'Don’t worry, I check all the emails.';
  const published=state.entries.filter(e=>e.visibility==='public');
  const page=location.hash.slice(2)||'home';
- const pages=['home','projects','blogs','cv','resume','tools','skills','contact','owner'];
+ const pages=['home','projects','blogs','cv','resume','tools','skills','qualifications','awards','contact','owner'];
  const current=(page.startsWith('projects/')||page.startsWith('blogs/'))?'study':pages.includes(page)?page:'home';
  const isHome=current==='home';
  by('home').hidden=!isHome;
@@ -243,7 +261,7 @@ function render(){
  document.querySelectorAll('header a').forEach(a=>{if(a.hash==='#/'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  list('project-list',published.filter(e=>e.type==='Project'),'Projects will appear here when published.');
  list('writing-list',published.filter(e=>['Blog','Journal','Passion'].includes(e.type)&&(filter==='All'||e.type===filter)),'No published entries in this section yet.');
- list('credential-list',published.filter(e=>['Course','Certificate'].includes(e.type)),'Courses and certificates can be added in Studio.');
+ renderHistory(current,published,p);
  for(const b of by('filters').children)b.setAttribute('aria-pressed',b.dataset.filter===filter);
 }
 function renderFooter(profile){
@@ -324,6 +342,86 @@ function editButton(entry){
  edit.className='edit-project';
  edit.onclick=()=>editProject(entry.id);
  return edit;
+}
+function displayDate(value){
+ if(!value||value.length===4)return value;
+ return new Date(value+'-01T12:00:00Z').toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'});
+}
+function renderHistory(current,entries,profile){
+ const root=by('history');
+ root.hidden=!['qualifications','awards'].includes(current);
+ root.replaceChildren();
+ if(root.hidden)return;
+ const qualifications=current==='qualifications';
+ const title=profile['heading_'+current]||headings[current];
+ document.title=title+' | '+profile.name;
+ root.append(node('h1',title));
+ const groups=qualifications?{Experience:'Work experience',Education:'Education',Extracurricular:'Extracurricular activities'}:{Certificate:'Certifications',Award:'Awards',Course:'Courses'};
+ for(const [type,label] of Object.entries(groups)){
+  const rows=entries.filter(item=>item.type===type);
+  const date=item=>item.ongoing?'9999-12':qualifications?(item.ended||item.started||''):(item.started||'');
+  rows.sort((a,b)=>date(b).localeCompare(date(a))||(b.started||'').localeCompare(a.started||''));
+  if(!rows.length&&!ownerSignedIn)continue;
+  const group=node('section','');group.className='history-group';
+  group.append(node('h2',label));
+  function editor(item){
+   const button=node('button',item?'Edit':'Add '+type.toLowerCase());
+   button.onclick=()=>{
+    by('open-studio').click();
+    selectSection(qualifications?'Qualifications':'Certifications & Awards');
+    choices(item?.id||'');
+    ef.elements.type.value=type;
+    ef.elements.title.focus();
+   };
+   return button;
+  }
+  if(ownerSignedIn){
+   group.append(editor(null));
+   const starters=[
+    {type:'Experience',title:'Business Research & Data Analyst',organization:'Mediusware Ltd.',started:'2026-10',ongoing:'yes'},
+    {type:'Education',title:'MSc in Applied Statistics and Data Science',organization:'Jahangirnagar University',ongoing:'yes'},
+    {type:'Education',title:'BSc in Physics',organization:'Hajee Mohammad Danesh Science and Technology University',ended:'2025'}
+   ];
+   for(const starter of starters.filter(s=>s.type===type&&!state.entries.some(e=>e.organization===s.organization&&e.type===type))){
+    const fill=node('button','Review '+starter.organization);
+    fill.onclick=()=>{
+     by('open-studio').click();selectSection('Qualifications');
+     for(const [key,value] of Object.entries(starter))ef.elements.namedItem(key).value=value;
+     by('status').textContent='Review the details and dates before saving.';
+    };
+    group.append(fill);
+   }
+  }
+  for(const entry of rows){
+   const row=node('article','');row.className='history-row';
+   const initials=(entry.organization||entry.title).trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+   const icon=entry.logo?node('img',''):node('span',initials);
+   icon.className='org-icon';
+   if(entry.logo){icon.src=entry.logo;icon.alt=''}
+   const body=node('div','');
+   body.append(node('h3',entry.title));
+   if(entry.organization)body.append(node('div',entry.organization));
+   const start=displayDate(entry.started),end=entry.ongoing?'Present':displayDate(entry.ended);
+   const dates=qualifications?[start,end].filter(Boolean).join(' – '):[start&&'Issued '+start,end&&'Expires '+end].filter(Boolean).join(' · ');
+   body.append(node('small',[dates,entry.distinction].filter(Boolean).join(' · ')));
+   if(entry.summary)body.append(node('p',entry.summary));
+   if(entry.body)body.append(articleBody(entry.body));
+   if(entry.image){
+    const photo=node('img','');photo.src=entry.image;photo.alt=entry.title;photo.className='proof';
+    const enlarge=node('button','');enlarge.append(photo);enlarge.title='View full image';
+    enlarge.onclick=()=>show(entry);
+    body.append(enlarge);
+   }
+   if(web(entry.url)){
+    const link=node('a',qualifications?'Learn more':'View credential');
+    link.href=web(entry.url);link.className='button';link.target='_blank';link.rel='noopener';body.append(link);
+   }
+   if(ownerSignedIn)body.append(editor(entry));
+   row.append(icon,body);group.append(row);
+  }
+  root.append(group);
+ }
+ if(root.children.length===1)root.append(node('p','No published entries yet.'));
 }
 function projectCover(entry){
  if(entry.image && entry.image!==covers[entry.id])return entry.image;
@@ -531,17 +629,22 @@ by('document-file').onchange=e=>{chooseDocument(e.target.files[0]);e.target.valu
 by('document-drop').ondragover=e=>e.preventDefault();
 by('document-drop').ondrop=e=>{e.preventDefault();chooseDocument(e.dataTransfer.files[0])};
 function preview(id,image){const img=by(id).querySelector('img');img.hidden=!image;if(image)img.src=image}
+let organizationLogo='';
+uploader('org-drop',image=>organizationLogo=image);
+by('clear-logo').onclick=()=>{organizationLogo='';preview('org-drop','')};
 function loadEntry(id=''){
  const e=state.entries.find(x=>x.id===id)||{};by('entry-list').value=id;
  for(const k of ['title','summary','body','url','youtube'])ef.elements.namedItem(k).value=e[k]||'';
  ef.elements.technologies.value=projectTechnologies(e);
  ef.elements.type.value=e.type||activeTypes[0]||'Project';ef.elements.visibility.value=e.visibility||'draft';
+ organizationLogo=e.logo||'';preview('org-drop',organizationLogo);
+ for(const name of ['organization','started','ended','ongoing','distinction'])ef.elements.namedItem(name).value=e[name]||'';
  attachment=e.attachment||null;
  ef.elements.displayMode.value=e.displayMode||'inline';ef.elements.downloadLabel.value=e.downloadLabel||'';refreshFile();
  entryImage=e.image||'';preview('entry-drop',e.type==='Project'?projectCover(e):entryImage);by('delete-entry').hidden=!id;ef.querySelectorAll('.md-preview').forEach(el=>el.remove());
 }
-const pageLabels={home:'Home',resume:'Résumé',cv:'CV',projects:'Projects',skills:'Skills',tools:'Tools',contact:'Contact',blogs:'Blogs'};
-const headings={projects:'Selected projects',skills:'Skills & credentials',tools:'Workflow tools',blogs:'Blogs & notes',cv:'Curriculum vitae',resume:'Résumé'};
+const pageLabels={home:'Home',resume:'Résumé',cv:'CV',projects:'Projects',skills:'Skills',qualifications:'Qualifications',awards:'Certifications & Awards',tools:'Tools',contact:'Contact',blogs:'Blogs'};
+const headings={projects:'Selected projects',skills:'Technical skills',qualifications:'Qualifications',awards:'Certifications & Awards',tools:'Workflow tools',blogs:'Blogs & notes',cv:'Curriculum vitae',resume:'Résumé'};
 const labelFields=[];
 for(const [key,value] of Object.entries({...Object.fromEntries(Object.entries(pageLabels).map(([k,v])=>['nav_'+k,v])),...Object.fromEntries(Object.entries(headings).map(([k,v])=>['heading_'+k,v]))})){
  const label=node('label',(key.startsWith('nav_')?'Navigation · ':'Heading · ')+value);
@@ -555,7 +658,7 @@ for(const [key,value] of Object.entries({...Object.fromEntries(Object.entries(pa
 const sections={
  Home:['name','tagline','headline','intro','introVideo'],
  Projects:['Project'],Blogs:['Blog','Journal','Passion'],CV:['CV'],'Résumé':['Résumé'],
- 'Technical skills':['stack','skillsBody'],Credentials:['Course','Certificate'],Tools:['Tool'],
+ 'Technical skills':['stack','skillsBody'],Qualifications:['Experience','Education','Extracurricular'],'Certifications & Awards':['Certificate','Award','Course'],Tools:['Tool'],
  'Page labels':labelFields,Contact:['email','contactHeading'],Links:['linkedin','github','facebook','leetcode','hackerrank','datalemur','stratascratch','discord']
 };
 let activeTypes=[];
@@ -587,8 +690,10 @@ function selectSection(tab){
  const documentTab=['CV','Résumé'].includes(tab);
  if(documentTab){pf.hidden=false;by(tab==='CV'?'cv-default':'resume-default').hidden=false}
  by('file-editor').hidden=!documentTab;
+ const historyTab=['Qualifications','Certifications & Awards'].includes(tab);
+ by('history-fields').disabled=by('history-fields').hidden=!historyTab;
  by('entry-drop').hidden=documentTab;
- ef.elements.youtube.parentElement.hidden=documentTab;
+ ef.elements.youtube.parentElement.hidden=documentTab||historyTab;
  if(!profile){
   ef.elements.type.replaceChildren(...fields.map(type=>new Option(type,type)));
   ef.elements.technologies.parentElement.hidden=tab!=='Projects';
@@ -696,7 +801,7 @@ async function save(next,message){
   state=next;render();by('status').textContent=message;return true;
  }catch(error){by('status').textContent=error.message;return false}
 }
-ef.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(ef));if(data.youtube&&!videoId(data.youtube)){by('status').textContent='Enter a valid YouTube video URL.';return}const id=by('entry-list').value||String(Date.now());const entry={...data,id,image:entryImage,attachment};const entries=state.entries.some(x=>x.id===id)?state.entries.map(x=>x.id===id?entry:x):[...state.entries,entry];if(await save({...state,entries},data.visibility==='draft'?'Draft saved.':'Entry published.'))choices(id)};
+ef.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(ef));if(data.youtube&&!videoId(data.youtube)){by('status').textContent='Enter a valid YouTube video URL.';return}const id=by('entry-list').value||String(Date.now());if(data.started&&data.ended&&!data.ongoing&&data.ended.padEnd(7,'9')<data.started){by('status').textContent='End date must follow the start date.';return}const entry={...data,id,logo:organizationLogo,image:entryImage,attachment};const entries=state.entries.some(x=>x.id===id)?state.entries.map(x=>x.id===id?entry:x):[...state.entries,entry];if(await save({...state,entries},data.visibility==='draft'?'Draft saved.':'Entry published.'))choices(id)};
 pf.onsubmit=e=>{
  e.preventDefault();
  const fields=Object.fromEntries(new FormData(pf));
