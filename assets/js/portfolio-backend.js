@@ -28,10 +28,23 @@ export function signOut(token) {
 
 export function loadContent(token) {
   const filter = token ? '' : '&published=eq.true';
-  return request('/rest/v1/portfolio_content?select=*&order=position,id' + filter, { token });
+  return request('/rest/v1/portfolio_content?select=*&kind=neq.attachment&order=position,id' + filter, { token });
 }
 
-export function saveContent(row, token) {
+export async function loadDocument(id,token){
+  const rows=await request('/rest/v1/portfolio_content?select=content&id=eq.'+encodeURIComponent('file-'+id),{token});
+  if(!rows[0]?.content.data)throw Error('Document unavailable.');
+  return rows[0].content;
+}
+
+export async function saveContent(row, token) {
+  if(!Array.isArray(row)&&row.kind==='entry'&&(row.content.deleted||['CV','Résumé'].includes(row.content.type))){
+    const id=row.id.slice(6);
+    const file=row.content.attachment;
+    const attachment=file?.data?file:file?await loadDocument(id,token):{};
+    const content={...row.content,attachment:file?{name:file.name,type:file.type}:null};
+    row=[{...row,position:row.position??0,content},{id:'file-'+id,kind:'attachment',position:0,published:Boolean(row.published&&file),content:attachment}];
+  }
   return request('/rest/v1/portfolio_content?on_conflict=id', {
     token, method: 'POST',
     headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
