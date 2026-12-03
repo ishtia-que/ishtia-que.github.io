@@ -154,8 +154,8 @@ header .measuring .brand,header .measuring #main-menu,header .measuring #owner-a
 <section class="section" id="contact" hidden>
 <div class="contact-shell">
 <h2>Don’t worry, I check all the emails.</h2>
-<p>Email <a id="email-address"></a></p><form id="contact-form"><label>Your email<input id="sender-email" type="email" autocomplete="email" required></label><label>Subject<input id="message-subject" maxlength="160" required></label><label>Message<textarea id="message-body" required></textarea></label><button class="primary" type="submit">Open email draft</button></form>
-<p>Send the draft from your email app to deliver your message.</p><a id="contact-linkedin" class="connect" target="_blank" rel="noopener"><b class="li">in</b> Or connect with me on LinkedIn</a>
+<p>Email <a id="email-address"></a></p><form id="contact-form"><label>Your email<input id="sender-email" type="email" autocomplete="email" required></label><label>Subject<input id="message-subject" maxlength="160" required></label><label>Message<textarea id="message-body" required></textarea></label><button class="primary" type="submit">Send message</button><p id="delivery-status" role="status"></p></form>
+<a id="contact-linkedin" class="connect" target="_blank" rel="noopener"><b class="li">in</b> Or connect with me on LinkedIn</a>
 
 </div></section></main><footer><div class="wrap footer-layout"><div><strong id="footer-name">Ishtiaque Ahmed</strong><p id="footer-role">Data analyst · Dhaka, Bangladesh</p></div><nav id="socials" aria-label="External profiles"></nav></div></footer>
 <dialog id="detail"><div class="dialog-inner detail"><div class="dialog-top"><h2 id="detail-title"></h2><form method="dialog"><button>Close</button></form></div><img id="detail-image" alt="" hidden><p id="detail-body"></p><div id="video"></div><a id="detail-link" class="button" target="_blank" rel="noopener" hidden>Open source or demo</a></div></dialog>
@@ -165,7 +165,7 @@ header .measuring .brand,header .measuring #main-menu,header .measuring #owner-a
 <label>Display<select name="displayMode"><option value="inline">Preview and download</option><option value="download">Download only</option></select></label>
 <label>Download button text<input name="downloadLabel" placeholder="Download"></label>
 <button type="button" id="remove-file">Remove attachment</button><div id="file-preview"></div></fieldset><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><fieldset class="wide" id="history-fields" hidden><legend>Organization and dates</legend><label>Organization or issuing institution<input name="organization"></label><label>Start or issue date (YYYY or YYYY-MM)<input name="started" pattern="[0-9]{4}(-(0[1-9]|1[012]))?" placeholder="2026-10"></label><label>End or expiry date (optional)<input name="ended" pattern="[0-9]{4}(-(0[1-9]|1[012]))?" placeholder="2027-05"></label><label>Current role or activity<select name="ongoing"><option value="">No</option><option value="yes">Present</option></select></label><label>Credential ID or distinction (optional)<input name="distinction"></label><div class="drop" id="org-drop">Drop the organization logo here<input type="file" accept="image/*" aria-label="Organization logo"><img hidden alt="Organization logo preview"></div><button type="button" id="clear-logo">Remove logo</button><p>Use the image upload below for your certificate, award or supporting photograph. Add a verification link in the URL field.</p></fieldset><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Use blank lines between paragraphs, ## for headings, - for bullets, > for quotes and triple backticks around code<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
-<form id="profile-form" class="editor" style="margin-top:12px" hidden><label class="wide">Contact heading<input name="contactHeading"></label><label class="wide">Technical skills description<textarea name="skillsBody"></textarea></label><label class="wide">SQL worksheet description<textarea name="worksheetBody"></textarea></label><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><label id="cv-default">When no CV is published<select name="cvDefault"><option value="show">Show original CV</option><option value="hide">Hide original CV</option></select></label><label id="resume-default">When no résumé is published<select name="resumeDefault"><option value="show">Show original document</option><option value="hide">Hide original document</option></select></label><fieldset class="wide" id="branding"><legend>Header thumbnail</legend>
+<form id="profile-form" class="editor" style="margin-top:12px" hidden><label class="wide">Contact heading<input name="contactHeading"></label><label class="wide">Technical skills description<textarea name="skillsBody"></textarea></label><label class="wide">SQL worksheet description<textarea name="worksheetBody"></textarea></label><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label class="wide">Formspree form endpoint<input name="formEndpoint" type="url" pattern="https://formspree.io/f/[a-zA-Z0-9]+/?" placeholder="https://formspree.io/f/abcdefgh"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><label id="cv-default">When no CV is published<select name="cvDefault"><option value="show">Show original CV</option><option value="hide">Hide original CV</option></select></label><label id="resume-default">When no résumé is published<select name="resumeDefault"><option value="show">Show original document</option><option value="hide">Hide original document</option></select></label><fieldset class="wide" id="branding"><legend>Header thumbnail</legend>
 <div class="drop" id="thumb-drop">Drop a photo or logo here<input type="file" accept="image/*"><img hidden alt="Header image"></div>
 <label>Shape<select name="thumbShape"><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square</option></select></label>
 <label>Size<input type="range" min="32" max="80" name="thumbSize" value="48"></label>
@@ -229,7 +229,7 @@ function render(){
  by('study').replaceChildren();
  by('study').hidden=current!=='study';
  if(current==='study')renderStudy(published.find(e=>['Project','Blog','Journal','Passion'].includes(e.type)&&articlePath(e)===page));
- by('contact-form').hidden=!contactEmail();
+ by('contact-form').hidden=!deliveryEndpoint();
  renderIntroVideo(p,isHome);
  for(const [key,value] of Object.entries(pageLabels)){
   const link=document.querySelector('header nav a[href="#/'+key+'"]');
@@ -674,7 +674,7 @@ const sections={
  Home:['name','tagline','headline','intro','introVideo'],
  Projects:['Project'],Blogs:['Blog','Journal','Passion'],CV:['CV'],'Résumé':['Résumé'],
  'Technical skills':['stack','skillsBody'],Qualifications:['Experience','Education','Extracurricular'],'Certifications & Awards':['Certificate','Award','Course'],Tools:['Tool'],
- 'Page labels':labelFields,Contact:['email','contactHeading'],Links:['linkedin','github','facebook','leetcode','hackerrank','datalemur','stratascratch','discord']
+ 'Page labels':labelFields,Contact:['email','contactHeading','formEndpoint'],Links:['linkedin','github','facebook','leetcode','hackerrank','datalemur','stratascratch','discord']
 };
 let activeTypes=[];
 function choices(id=''){
@@ -827,10 +827,35 @@ function contactEmail(){
  const email=(state.profile.email||seed.profile.email||'').trim();
  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?email:'';
 }
-by('contact-form').onsubmit=e=>{
- e.preventDefault();
- const recipient=contactEmail();if(!recipient)return;
- location.href='mailto:'+encodeURIComponent(recipient).replace('%40','@')+'?subject='+encodeURIComponent(by('message-subject').value)+'&body='+encodeURIComponent(by('message-body').value+'\n\nReply email: '+by('sender-email').value.trim());
+function deliveryEndpoint(){
+ const url=(state.profile.formEndpoint||'').trim();
+ return /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+\/?$/.test(url)?url:'';
+}
+by('contact-form').onsubmit=async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const button=form.querySelector('button[type=submit]');
+ const status=by('delivery-status');
+ const endpoint=deliveryEndpoint();
+ if(!endpoint||button.disabled)return;
+ const email=by('sender-email').value.trim();
+ const subject=by('message-subject').value.trim();
+ const message=by('message-body').value.trim();
+ if(!subject||!message){status.textContent='Please enter a subject and message.';return}
+ button.disabled=true;
+ status.textContent='Sending…';
+ try{
+  const response=await fetch(endpoint,{
+   method:'POST',redirect:'error',
+   headers:{Accept:'application/json','Content-Type':'application/json'},
+   body:JSON.stringify({email,subject,message})
+  });
+  if(!response.ok)throw Error('Submission failed');
+  form.reset();
+  status.textContent='Thank you. Your message was submitted.';
+ }catch{
+  status.textContent='Could not confirm delivery. Your message is still here. Please try again.';
+ }finally{button.disabled=false}
 };
 by('delete-entry').onclick=async()=>{const id=by('entry-list').value;if(id&&confirm('Delete this entry?')&&await save({...state,entries:state.entries.filter(e=>e.id!==id)},'Entry deleted.'))choices()};
 function uploader(id,set){
