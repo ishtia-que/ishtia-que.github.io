@@ -175,7 +175,7 @@ header .measuring .brand,header .measuring #main-menu,header .measuring #owner-a
 import {loadDocument,signIn,signOut,loadContent,saveContent,uploadImage} from './assets/js/portfolio-backend.js';
 let session=null;
 const key='ishtiaque-demo-v2';
-const seed={profile:{name:'Ishtiaque Ahmed',headline:'Investigating patterns in data.',tagline:'Data analyst · Dhaka, Bangladesh',email:'zisandue@gmail.com',intro:'I use SQL and Python to turn messy records into findings people can act on. My projects span healthcare reconciliation and Python data pipelines.',stack:'SQL, Python, PostgreSQL, Power BI, Excel Power Query, Retool, Playwright',linkedin:'https://www.linkedin.com/in/ishtia-que/',github:'https://github.com/ishtia-que'},entries:[
+const seed={profile:{formEndpoint:'https://formspree.io/f/meakjobp',name:'Ishtiaque Ahmed',headline:'Investigating patterns in data.',tagline:'Data analyst · Dhaka, Bangladesh',email:'zisandue@gmail.com',intro:'I use SQL and Python to turn messy records into findings people can act on. My projects span healthcare reconciliation and Python data pipelines.',stack:'SQL, Python, PostgreSQL, Power BI, Excel Power Query, Retool, Playwright',linkedin:'https://www.linkedin.com/in/ishtia-que/',github:'https://github.com/ishtia-que'},entries:[
 {id:'rcm',type:'Project',title:'Healthcare revenue cycle',summary:'Reconciled encounter data and investigated missing and duplicate imports.',body:'Independent Augmedix / Commure case study. I compared encounter records across two systems, investigated discrepancies and presented the findings in Retool.',url:'https://mashroorzisan.retool.com/embedded/public/87ca51c6-6566-4d5f-a33b-111734487718/Executive_summery',visibility:'public'},
 {id:'cts',type:'Project',title:'Course transcript pipeline',summary:'A Python and Playwright ingestion workflow with checkpoints and resumable runs.',body:'The pipeline discovers course links, processes transcripts in batches and merges the outputs. Checkpoints let a run continue after an interruption.',url:'https://github.com/ishtia-que/Course_transcript_scraper_with_playwright',visibility:'public'},
 {id:'b2b',type:'Project',title:'B2B prospect data quality',summary:'Planned build using synthetic prospect exports and PostgreSQL.',body:'Planned portfolio project. The goal is to validate incoming accounts, record rejects, and report ICP coverage without exposing company data.',visibility:'public'},
@@ -794,7 +794,7 @@ document.querySelectorAll('[data-release]').forEach(b=>b.onclick=()=>releases(b.
 function applyRows(rows){
  const profile=rows.find(row=>row.id==='site-profile');
  if(!profile){state=structuredClone(seed);return}
- state={profile:{...seed.profile,...profile.content},entries:rows.filter(row=>row.kind==='entry'&&!row.content.deleted).map(row=>row.content)};
+ state={profile:{...seed.profile,...profile.content,formEndpoint:profile.content.formEndpoint||seed.profile.formEndpoint},entries:rows.filter(row=>row.kind==='entry'&&!row.content.deleted).map(row=>row.content)};
 }
 function entryRow(entry,position){
  return {id:'entry-'+entry.id,kind:'entry',position,published:entry.visibility==='public',content:entry};
