@@ -100,6 +100,13 @@ button,input,select,textarea{font-family:inherit}
 #studio .md-preview,.document-copy{max-width:700px;margin:18px auto;overflow-wrap:anywhere}
 .prose img{max-width:100%}.prose table{display:block;overflow:auto;border-collapse:collapse}.prose td,.prose th{padding:8px;border:1px solid var(--line)}
 #studio details{margin-top:24px}#studio summary{cursor:pointer}
+</style><style>
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand img,.thumb-sample{object-fit:cover;display:block}
+#doc-list{display:block}.document-copy{padding:24px 0;border-bottom:1px solid var(--line)}
+.file-view img,.file-view iframe{display:block;width:100%;margin:18px 0;border:0}
+.file-view iframe{height:72vh}
+#file-editor,#branding{padding:20px;border:1px solid var(--line);border-radius:12px}
 </style></head>
 <body><header><div class="wrap"><a class="brand" href="#/home"><span class="monogram">IA</span>Ishtiaque Ahmed</a><nav aria-label="Main navigation"><a href="#/home">Home</a><a href="#/resume">Résumé</a><a href="#/cv">CV</a><a href="#/projects">Projects</a><a href="#/skills">Skills</a><a href="#/tools">Tools</a><a href="#/owner" id="owner-link" hidden>Owner</a><a href="#/contact">Contact</a><a href="#/blogs">Blogs</a><div id="owner-actions" class="actions" hidden><button id="open-studio">Edit portfolio</button><button id="sign-out">Sign out</button></div></nav></div></header>
 <main class="wrap">
@@ -120,10 +127,19 @@ button,input,select,textarea{font-family:inherit}
 </div></section></main><footer><div class="wrap footer-layout"><div><strong id="footer-name">Ishtiaque Ahmed</strong><p id="footer-role">Data analyst · Dhaka, Bangladesh</p></div><nav id="socials" aria-label="External profiles"></nav></div></footer>
 <dialog id="detail"><div class="dialog-inner detail"><div class="dialog-top"><h2 id="detail-title"></h2><form method="dialog"><button>Close</button></form></div><img id="detail-image" alt="" hidden><p id="detail-body"></p><div id="video"></div><a id="detail-link" class="button" target="_blank" rel="noopener" hidden>Open source or demo</a></div></dialog>
 <section id="studio" class="wrap section" hidden><div class="dialog-inner"><div class="dialog-top"><h2>Owner dashboard</h2><a href="#/home">View portfolio</a></div><nav id="sections" aria-label="Edit a section"></nav><h3 id="editing"></h3>
-<form id="entry-form" class="editor" style="margin-top:12px"><label class="wide">Entry<select id="entry-list"></select></label><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Use blank lines between paragraphs, ## for headings, - for bullets, > for quotes and triple backticks around code<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
-<form id="profile-form" class="editor" style="margin-top:12px" hidden><label class="wide">Contact heading<input name="contactHeading"></label><label class="wide">Technical skills description<textarea name="skillsBody"></textarea></label><label class="wide">SQL worksheet description<textarea name="worksheetBody"></textarea></label><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><div class="drop wide" id="profile-drop">Drop a profile photo here or choose a file<input type="file" accept="image/*" aria-label="Profile photo"><img alt="Profile photo preview" hidden></div><div class="wide"><button class="primary">Save changes</button></div></form><p id="status" role="status" aria-live="polite"></p></div><details><summary>Advanced · Code deployments</summary><button id="edit-releases">Manage deployments</button><section id="release-panel" hidden><h3>Deployments</h3><p>Build from the portfolio-production branch. Published content updates are available immediately.</p><button data-release="preview">Build preview</button> <button data-release="production">Deploy to production</button> <button id="refresh-history">Refresh history</button><p id="release-status" role="status"></p><ol id="release-history"></ol></section></details></section>
+<form id="entry-form" class="editor" style="margin-top:12px"><label class="wide">Entry<select id="entry-list"></select></label><fieldset class="wide" id="file-editor" hidden><legend>Document</legend>
+<div class="drop" id="document-drop">Drop a PDF, Word document or image here · Up to 5 MB<input type="file" id="document-file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.avif"></div>
+<label>Display<select name="displayMode"><option value="inline">Preview and download</option><option value="download">Download only</option></select></label>
+<label>Download button text<input name="downloadLabel" placeholder="Download"></label>
+<button type="button" id="remove-file">Remove attachment</button><div id="file-preview"></div></fieldset><label>Title<input name="title" required></label><label>Type<select name="type"><option>Project</option><option>Blog</option><option>Journal</option><option>Passion</option><option>Course</option><option>Certificate</option><option>CV</option><option>Résumé</option><option>Tool</option></select></label><label class="wide">Project technologies (comma-separated)<input name="technologies" placeholder="SQL, Python, Power BI"></label><label class="wide">Short description<input name="summary"></label><label class="wide">Case study or post · Use blank lines between paragraphs, ## for headings, - for bullets, > for quotes and triple backticks around code<textarea rows="14" name="body"></textarea></label><label>Source or live demo URL<input name="url" type="url"></label><label>YouTube walkthrough URL<input name="youtube" type="url"></label><label class="wide">Visibility<select name="visibility"><option value="draft">Private draft</option><option value="public">Published</option></select></label><div class="drop wide" id="entry-drop">Drop a cover photo here or choose a file<input type="file" accept="image/*" aria-label="Cover photo"><img alt="Cover preview" hidden></div><div class="wide actions"><button class="primary">Save entry</button><button type="button" id="delete-entry" hidden>Delete entry</button></div></form>
+<form id="profile-form" class="editor" style="margin-top:12px" hidden><label class="wide">Contact heading<input name="contactHeading"></label><label class="wide">Technical skills description<textarea name="skillsBody"></textarea></label><label class="wide">SQL worksheet description<textarea name="worksheetBody"></textarea></label><label>Name<input name="name" required></label><label>Role and location<input name="tagline"></label><label class="wide">Hero headline<input name="headline" required></label><label class="wide">Hero summary<textarea name="intro"></textarea></label><label class="wide">Tech stack (comma-separated)<input name="stack"></label><label>LinkedIn<input name="linkedin" type="url"></label><label>GitHub<input name="github" type="url"></label><label>Facebook<input name="facebook" type="url"></label><label>Contact email<input name="email" type="email"></label><label class="wide">Introduction video (YouTube URL)<input name="introVideo" type="url"></label><label>LeetCode<input name="leetcode" type="url"></label><label>HackerRank<input name="hackerrank" type="url"></label><label>DataLemur<input name="datalemur" type="url"></label><label>StrataScratch<input name="stratascratch" type="url"></label><label>Discord profile or invite<input name="discord" type="url"></label><label id="cv-default">When no CV is published<select name="cvDefault"><option value="show">Show original CV</option><option value="hide">Hide original CV</option></select></label><label id="resume-default">When no résumé is published<select name="resumeDefault"><option value="show">Show original document</option><option value="hide">Hide original document</option></select></label><fieldset class="wide" id="branding"><legend>Header thumbnail</legend>
+<div class="drop" id="thumb-drop">Drop a photo or logo here<input type="file" accept="image/*"><img hidden alt="Header image"></div>
+<label>Shape<select name="thumbShape"><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square</option></select></label>
+<label>Size<input type="range" min="32" max="80" name="thumbSize" value="48"></label>
+<label>Fit<select name="thumbFit"><option value="cover">Fill frame</option><option value="contain">Show whole image</option></select></label>
+<div id="brand-preview"></div><button type="button" id="clear-thumb">Use initials</button></fieldset><div class="drop wide" id="profile-drop">Drop a profile photo here or choose a file<input type="file" accept="image/*" aria-label="Profile photo"><img alt="Profile photo preview" hidden></div><div class="wide"><button class="primary">Save changes</button></div></form><p id="status" role="status" aria-live="polite"></p></div><details><summary>Advanced · Code deployments</summary><button id="edit-releases">Manage deployments</button><section id="release-panel" hidden><h3>Deployments</h3><p>Build from the portfolio-production branch. Published content updates are available immediately.</p><button data-release="preview">Build preview</button> <button data-release="production">Deploy to production</button> <button id="refresh-history">Refresh history</button><p id="release-status" role="status"></p><ol id="release-history"></ol></section></details></section>
 <script type="module">
-import {signIn,signOut,loadContent,saveContent,uploadImage} from './assets/js/portfolio-backend.js';
+import {loadDocument,signIn,signOut,loadContent,saveContent,uploadImage} from './assets/js/portfolio-backend.js';
 let session=null;
 const key='ishtiaque-demo-v2';
 const seed={profile:{name:'Ishtiaque Ahmed',headline:'Investigating patterns in data.',tagline:'Data analyst · Dhaka, Bangladesh',email:'zisandue@gmail.com',intro:'I use SQL and Python to turn messy records into findings people can act on. My projects span healthcare reconciliation and Python data pipelines.',stack:'SQL, Python, PostgreSQL, Power BI, Excel Power Query, Retool, Playwright',linkedin:'https://www.linkedin.com/in/ishtia-que/',github:'https://github.com/ishtia-que'},entries:[
@@ -150,6 +166,7 @@ function render(){
  by('footer-name').textContent=p.name;
  by('footer-role').textContent=p.tagline;
  by('stack').replaceChildren(...(p.stack||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>node('span',s)));
+ paintBrand(document.querySelector('.brand'),p);
  renderFooter(p);
  by('intro').replaceChildren(articleBody(p.intro||''));
  by('skills-copy').replaceChildren(articleBody(p.skillsBody||''));
@@ -194,11 +211,14 @@ function render(){
   by('doc-list').replaceChildren(...documents.map(entry=>{
    const article=node('article','');
    article.className='document-copy';
-   article.append(node('h3',entry.title),articleBody(entry.body||entry.summary||''));
+   article.append(node('h3',entry.title),node('p',entry.summary||''),articleBody(entry.body||''));
+   if(entry.attachment&&['cv','resume'].includes(current))showFile(article,entry);
+   if(ownerSignedIn){const edit=node('button','Edit document');edit.onclick=()=>{by('open-studio').click();choices(entry.id)};article.append(edit)}
    if(web(entry.url)){const link=node('a','Open document');link.href=web(entry.url);article.append(link)}
    return article;
   }));
  }
+ else if(p[current+'Default']==='hide')by('doc-list').replaceChildren(node('p','No document published.'));
  else {
   const copy=node('article','');copy.className='cv-copy';
   copy.append(node('h3','Experience'),node('p','Business Research and Data Analyst · Mediusware · October 2026–present'),node('p','Research target companies, refine ideal customer profiles and prepare prospect shortlists for outreach.'),node('h3','Selected projects'),node('p','Healthcare encounter reconciliation with SQL and Retool. A checkpointed course-transcript pipeline using Python and Playwright.'),node('h3','Education'),node('p','BSc in Physics, HSTU. MSc in Applied Statistics and Data Science, Jahangirnagar University, in progress.'));
@@ -444,13 +464,80 @@ function show(e){
 by('detail').addEventListener('close',()=>by('video').replaceChildren());
 by('filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}};
 const ef=by('entry-form'),pf=by('profile-form');
-let entryImage='',profileImage='';
+let entryImage='',profileImage='',thumbnail='',attachment=null;
+const formats={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif'};
+function paintBrand(target,p){
+ const name=p.name||'Ishtiaque Ahmed';
+ const icon=node(p.thumbnail?'img':'span','');
+ if(p.thumbnail){
+  icon.src=p.thumbnail;icon.alt='';icon.className='thumb-sample';
+  icon.width=icon.height=Number(p.thumbSize)||48;
+  icon.style.borderRadius=({circle:'50%',rounded:'12px',square:'0'})[p.thumbShape]||'50%';
+  icon.style.objectFit=p.thumbFit||'cover';
+ }else{
+  icon.className='monogram';
+  icon.textContent=name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+ }
+ target.replaceChildren(icon,document.createTextNode(name));
+}
+function refreshBrand(){
+ paintBrand(by('brand-preview'),{...Object.fromEntries(new FormData(pf)),thumbnail});
+}
+pf.addEventListener('input',refreshBrand);
+by('clear-thumb').onclick=()=>{thumbnail='';preview('thumb-drop','');refreshBrand()};
+uploader('thumb-drop',data=>{thumbnail=data;refreshBrand()});
+const documentUrls=new Set();
+async function showFile(parent,entry){
+ const view=node('div','Loading document…');view.className='file-view';parent.append(view);
+ try{
+  const file=entry.attachment.data?entry.attachment:await loadDocument(entry.id,session?.access_token);
+  if(!Object.values(formats).includes(file.type))throw Error('Unsupported document format.');
+  const blob=await (await fetch(file.data)).blob();
+  if(!view.isConnected)return;
+  const url=URL.createObjectURL(new Blob([blob],{type:file.type}));
+  documentUrls.add(url);
+  const link=node('a',entry.downloadLabel||'Download '+file.name);
+  link.className='button';link.href=url;link.download=file.name;
+  view.replaceChildren(link);
+  if(entry.displayMode==='download')return;
+  if(file.type==='application/pdf'){
+   const frame=node('iframe','');frame.title=file.name;frame.src=url;view.append(frame);
+  }else if(file.type.startsWith('image/')){
+   const image=node('img','');image.alt=file.name;image.src=url;view.append(image);
+  }else view.append(node('p','Download the Word document to read it.'));
+ }catch(error){view.textContent=error.message}
+}
+function refreshFile(){
+ const parent=by('file-preview');parent.replaceChildren();
+ by('remove-file').hidden=!attachment;
+ if(attachment)showFile(parent,{id:by('entry-list').value,attachment,displayMode:ef.elements.displayMode.value});
+}
+ef.elements.displayMode.onchange=refreshFile;
+by('remove-file').onclick=()=>{attachment=null;refreshFile()};
+async function chooseDocument(file){
+ if(!file)return;
+ const type=formats[file.name.split('.').pop().toLowerCase()];
+ if(!Object.values(formats).includes(type)||file.size>5242880){by('status').textContent='Choose a supported file up to 5 MB.';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  attachment={name:file.name,type,data:reader.result};
+  if(!ef.elements.title.value)ef.elements.title.value=ef.elements.type.value;
+  refreshFile();by('status').textContent='File ready. Save to apply changes.';
+ };
+ reader.onerror=()=>by('status').textContent='Could not read this file.';
+ reader.readAsDataURL(file);
+}
+by('document-file').onchange=e=>{chooseDocument(e.target.files[0]);e.target.value=''};
+by('document-drop').ondragover=e=>e.preventDefault();
+by('document-drop').ondrop=e=>{e.preventDefault();chooseDocument(e.dataTransfer.files[0])};
 function preview(id,image){const img=by(id).querySelector('img');img.hidden=!image;if(image)img.src=image}
 function loadEntry(id=''){
  const e=state.entries.find(x=>x.id===id)||{};by('entry-list').value=id;
  for(const k of ['title','summary','body','url','youtube'])ef.elements.namedItem(k).value=e[k]||'';
  ef.elements.technologies.value=projectTechnologies(e);
  ef.elements.type.value=e.type||activeTypes[0]||'Project';ef.elements.visibility.value=e.visibility||'draft';
+ attachment=e.attachment||null;
+ ef.elements.displayMode.value=e.displayMode||'inline';ef.elements.downloadLabel.value=e.downloadLabel||'';refreshFile();
  entryImage=e.image||'';preview('entry-drop',e.type==='Project'?projectCover(e):entryImage);by('delete-entry').hidden=!id;ef.querySelectorAll('.md-preview').forEach(el=>el.remove());
 }
 const pageLabels={home:'Home',resume:'Résumé',cv:'CV',projects:'Projects',skills:'Skills',tools:'Tools',contact:'Contact',blogs:'Blogs'};
@@ -496,7 +583,12 @@ function selectSection(tab){
   const wrapper=label.querySelector('textarea')?label.parentElement:label;
   wrapper.hidden=tab==='Tools'?name!=='worksheetBody':!fields.includes(name);
  }
- by('profile-drop').hidden=tab!=='Home';
+ by('branding').hidden=by('profile-drop').hidden=tab!=='Home';
+ const documentTab=['CV','Résumé'].includes(tab);
+ if(documentTab){pf.hidden=false;by(tab==='CV'?'cv-default':'resume-default').hidden=false}
+ by('file-editor').hidden=!documentTab;
+ by('entry-drop').hidden=documentTab;
+ ef.elements.youtube.parentElement.hidden=documentTab;
  if(!profile){
   ef.elements.type.replaceChildren(...fields.map(type=>new Option(type,type)));
   ef.elements.technologies.parentElement.hidden=tab!=='Projects';
@@ -516,6 +608,7 @@ by('open-studio').onclick=()=>{
   const input=pf.elements.namedItem(key);
   if(input)input.value=value||'';
  }
+ thumbnail=state.profile.thumbnail||'';preview('thumb-drop',thumbnail);refreshBrand();
  profileImage=state.profile.image||'';
  preview('profile-drop',profileImage);
  selectSection('Home');
@@ -603,12 +696,12 @@ async function save(next,message){
   state=next;render();by('status').textContent=message;return true;
  }catch(error){by('status').textContent=error.message;return false}
 }
-ef.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(ef));if(data.youtube&&!videoId(data.youtube)){by('status').textContent='Enter a valid YouTube video URL.';return}const id=by('entry-list').value||String(Date.now());const entry={...data,id,image:entryImage};const entries=state.entries.some(x=>x.id===id)?state.entries.map(x=>x.id===id?entry:x):[...state.entries,entry];if(await save({...state,entries},data.visibility==='draft'?'Draft saved.':'Entry published.'))choices(id)};
+ef.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(ef));if(data.youtube&&!videoId(data.youtube)){by('status').textContent='Enter a valid YouTube video URL.';return}const id=by('entry-list').value||String(Date.now());const entry={...data,id,image:entryImage,attachment};const entries=state.entries.some(x=>x.id===id)?state.entries.map(x=>x.id===id?entry:x):[...state.entries,entry];if(await save({...state,entries},data.visibility==='draft'?'Draft saved.':'Entry published.'))choices(id)};
 pf.onsubmit=e=>{
  e.preventDefault();
  const fields=Object.fromEntries(new FormData(pf));
  if(fields.introVideo&&!videoId(fields.introVideo)){by('status').textContent='Enter a valid YouTube URL for the introduction video.';return}
- save({...state,profile:{...state.profile,...fields,image:profileImage}},'Profile saved.')
+ save({...state,profile:{...state.profile,...fields,thumbnail,image:profileImage}},'Profile saved.')
 };
 function contactEmail(){
  const email=(state.profile.email||seed.profile.email||'').trim();
@@ -647,6 +740,7 @@ by('login').onsubmit=async event=>{
  }catch(error){session=null;by('login-status').textContent=error.message}
 };
 by('sign-out').onclick=async()=>{
+ for(const url of documentUrls)URL.revokeObjectURL(url);documentUrls.clear();by('file-preview').replaceChildren();attachment=null;
  const previous=session;session=null;ownerSignedIn=false;
  state=structuredClone(seed);location.hash='#/home';render();
  try{await signOut(previous.access_token)}finally{applyRows(await loadContent());render()}
